@@ -1,6 +1,6 @@
 {
   "name": "@arom-sys/sdk",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "description": "Official Sovereign Client SDK for the AROM Ecosystem",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -29,30 +29,40 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "Documentations.md"
   ],
   "sideEffects": false,
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist"
+    "test": "node --test test/sdk.test.mjs",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   },
   "keywords": [
     "arom",
     "sovereign-ai",
     "euler",
+    "quarks",
     "vss",
     "telemetry",
-    "microkernel"
+    "microkernel",
+    "agents",
+    "workflows",
+    "vault"
   ],
-  "author": "Aditya",
+  "author": "Aditya \"Aadi\" (AROM)",
   "license": "Apache-2.0",
   "packageManager": "pnpm@12.11.2",
   "devDependencies": {
-    "@types/node": "^26.6.5",
-    "@types/react": "^19.3.0",
-    "tsup": "^8.5.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "tsup": "^9.0.0",
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
